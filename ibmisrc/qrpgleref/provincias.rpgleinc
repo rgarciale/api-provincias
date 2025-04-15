@@ -1,0 +1,24 @@
+
+**free
+dcl-pr QCMDEXC extpgm('QCMDEXC');
+  cmdString char(32702) const;
+  cmdLength packed(15:5) const;
+end-pr;
+
+dcl-ds DsTemplate_InputProvincias qualified template;
+  operacion char(10);
+  id_provincia char(2);
+  nombre_provincia char(50);
+end-ds;
+
+dcl-ds DsTemplate_OutputProvincias qualified template;
+  status char(10);
+  mensaje char(100);
+  id_provincia char(2);
+  nombre_provincia char(50);
+end-ds;
+
+dcl-s error ind inz;
+dcl-s comando char(100);
+
+EXEC SQL SET OPTION COMMIT =*NONE;

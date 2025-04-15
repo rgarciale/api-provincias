@@ -1,0 +1,5 @@
+CREATE TABLE PROVINCIAS (                                      
+    CODIGO_PROVINCIA    FOR COLUMN CODPRO CHAR(5) NOT NULL,    
+    DESCRIPCION_PROVINCIA FOR COLUMN DESPRO CHAR(50) NOT NULL, 
+        CONSTRAINT REGPROV_PK PRIMARY KEY (CODPRO)             
+)RCDFMT PROVINCIAS;                                           
