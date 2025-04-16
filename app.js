@@ -1,11 +1,26 @@
 const express = require('express');
-const app = express();
-app.use(express.json());
+const helmet = require('helmet');
+const cors = require('cors');
 
+const app = express();
+
+// Middleware
+app.use(express.json());
+app.use(helmet());
+app.use(cors());
+
+// Routes
 const provinciasRoutes = require('./routes/provincias');
-const { lstat } = require('fs');
 app.use('/api/provincias', provinciasRoutes);
 
-app.listen(3031, () => {
-  console.log('Servidor corriendo en puerto 3031');
-});lstat
+// Error Handling
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send('Something went wrong!');
+});
+
+// Start Server
+const PORT = process.env.PORT || 3031;
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en puerto ${PORT}`);
+});
